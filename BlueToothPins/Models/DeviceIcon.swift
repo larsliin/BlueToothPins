@@ -33,6 +33,9 @@ struct DeviceIcon: Codable, Hashable, Sendable {
             // mistaken for the system volume icon in the menu bar.
             ["hifispeaker.fill", "beats.pill.fill", "homepod.fill", "radio.fill",
              "hifispeaker.fill", "hifispeaker.2.fill", "hifispeaker.fill"]
+        case .amplifier:
+            // Receiver, Tube Amp
+            ["hifireceiver.fill", nil]
         case .earbuds:
             // Stem Buds, Round Buds, Charging Case, Sport Bud
             ["airpods", "earbuds", "airpods.chargingcase.fill", "beats.powerbeats"]

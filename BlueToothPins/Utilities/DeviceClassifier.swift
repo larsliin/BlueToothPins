@@ -39,6 +39,9 @@ enum DeviceClassifier {
         (.keyboard, ["keyboard", "keys", "mx mechanical", "k380", "k780"]),
         (.mouse, ["mouse", "trackpad", "mx master", "mx anywhere", "trackball"]),
         (.webcam, ["webcam", "web cam", "camera", "facecam", "brio", "kiyo", "obsbot", "insta360 link"]),
+        // Before speakers, so e.g. "WiiM Amp" isn't caught by a looser speaker hint.
+        (.amplifier, ["amplifier", " amp", "receiver", "wiim", "arylic", "marantz",
+                      "yamaha r-n", "cambridge audio", "nad c"]),
         (.speaker, ["speaker", "soundlink", "homepod", "sonos", "boom", "flip", "charge", "pulse", "soundbar",
                     "soundcore", "bravia theatre", "srs-", "beats pill", "megaboom", "wonderboom", "go 3", "go 4"]),
         // Last, so audio names containing "phone" (e.g. "headphones") are matched above first.
@@ -71,7 +74,8 @@ enum DeviceClassifier {
             switch minor {
             case 0x01, 0x02: return .headset          // Wearable headset, hands-free
             case 0x06: return profiles.contains("HFP") ? .headset : .headphones
-            case 0x05, 0x07, 0x0A, 0x08: return .speaker // Loudspeaker, portable, HiFi, car audio
+            case 0x05, 0x07, 0x08: return .speaker     // Loudspeaker, portable, car audio
+            case 0x0A: return .amplifier               // HiFi audio device (amplifiers, receivers)
             case 0x04: return .headset                 // Microphone
             case 0x0C, 0x0D, 0x10: return .webcam      // Camcorder, video camera, video conferencing
             default: return nil

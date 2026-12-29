@@ -177,6 +177,37 @@ enum SpeakerIcons {
     ]
 }
 
+// MARK: - Amplifiers (2)
+
+/// New variants are appended (never inserted) because persisted icon choices store the index.
+/// Both variants form the automatic rotation (see `IconLibrary`).
+enum AmplifierIcons {
+    static let all: [IconGlyph] = [
+        glyph("Receiver") { g in
+            // A wide, low hi-fi chassis: display and buttons on the left, volume knob on the right.
+            g.body(P.rect(1.5, 6.5, 21, 11, r: 2.2))
+            g.hole(P.rect(4, 9.3, 6.5, 2.4, r: 0.8))
+            g.hole(P.circle(5.2, 14.4, 0.9))
+            g.hole(P.circle(9.3, 14.4, 0.9))
+            g.detail(P.circle(16.5, 12, 3.2))
+            g.hole(P.circle(16.5, 10.2, 0.7))
+            g.solid(P.rect(3.5, 17.5, 3, 1.6, r: 0.6))
+            g.solid(P.rect(17.5, 17.5, 3, 1.6, r: 0.6))
+        },
+        glyph("Tube Amp") { g in
+            // Three glowing tubes standing on a chassis with control knobs on the front.
+            g.body(P.rect(2, 12, 20, 8.5, r: 2),
+                   P.rect(4.75, 4, 3.5, 9, r: 1.75),
+                   P.rect(10.25, 4, 3.5, 9, r: 1.75),
+                   P.rect(15.75, 4, 3.5, 9, r: 1.75))
+            g.detail(P.line((2, 12.6), (22, 12.6)))
+            for x in [6.5, 12.0, 17.5] as [CGFloat] {
+                g.hole(P.circle(x, 16.6, 1.1))
+            }
+        },
+    ]
+}
+
 // MARK: - Earbuds (4)
 
 enum EarbudIcons {

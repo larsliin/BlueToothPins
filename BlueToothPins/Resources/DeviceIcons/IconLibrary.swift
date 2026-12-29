@@ -11,6 +11,7 @@ enum IconLibrary {
         case .headphones: HeadphoneIcons.all
         case .headset: HeadsetIcons.all
         case .speaker: SpeakerIcons.all
+        case .amplifier: AmplifierIcons.all
         case .earbuds: EarbudIcons.all
         case .keyboard: KeyboardIcons.all
         case .mouse: MouseIcons.all
@@ -33,6 +34,7 @@ enum IconLibrary {
         let preferred: [Int] = switch category {
         case .headphones: [0, 5, 6]   // Classic, Padded Band, Cushioned
         case .speaker: [0, 5, 6]      // Bookshelf, Stereo Pair, Tower
+        case .amplifier: [0, 1]       // Receiver, Tube Amp
         default: [0]
         }
         return preferred.filter { $0 < category.variantCount }

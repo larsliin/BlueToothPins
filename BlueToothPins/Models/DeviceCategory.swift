@@ -9,6 +9,7 @@ enum DeviceCategory: String, Codable, CaseIterable, Identifiable, Sendable {
     case headphones
     case headset
     case speaker
+    case amplifier
     case earbuds
     case keyboard
     case mouse
@@ -24,6 +25,7 @@ enum DeviceCategory: String, Codable, CaseIterable, Identifiable, Sendable {
         case .headphones: "Headphones"
         case .headset: "Headset"
         case .speaker: "Speaker"
+        case .amplifier: "Amplifier"
         case .earbuds: "Earbuds"
         case .keyboard: "Keyboard"
         case .mouse: "Mouse"
@@ -39,6 +41,7 @@ enum DeviceCategory: String, Codable, CaseIterable, Identifiable, Sendable {
         case .headphones: "Headphones"
         case .headset: "Headsets"
         case .speaker: "Speakers"
+        case .amplifier: "Amplifiers"
         case .earbuds: "Earbuds"
         case .keyboard: "Keyboards"
         case .mouse: "Mice"
@@ -52,7 +55,7 @@ enum DeviceCategory: String, Codable, CaseIterable, Identifiable, Sendable {
     /// Whether devices in this category typically act as an audio output.
     var isAudioCategory: Bool {
         switch self {
-        case .headphones, .headset, .speaker, .earbuds: true
+        case .headphones, .headset, .speaker, .amplifier, .earbuds: true
         default: false
         }
     }
