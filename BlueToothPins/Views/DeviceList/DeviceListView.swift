@@ -12,7 +12,7 @@ struct DeviceListView: View {
     var body: some View {
         List(selection: $selection) {
             if !favorites.isEmpty {
-                Section("Favorites") {
+                Section("Pinned") {
                     rows(favorites)
                         .onMove(perform: canReorder ? { appState.moveFavorites(from: $0, to: $1) } : nil)
                 }

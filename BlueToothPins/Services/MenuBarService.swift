@@ -181,7 +181,7 @@ final class DeviceStatusItem: NSObject {
 
         menu.addItem(.separator())
         menu.addItem(item("Hide from Menu Bar", #selector(hide)))
-        menu.addItem(item("Remove from Favorites", #selector(unfavorite)))
+        menu.addItem(item("Unpin", #selector(unfavorite)))
         menu.addItem(.separator())
         menu.addItem(item("Open BlueToothPins…", #selector(openMain)))
         menu.addItem(item("Settings…", #selector(openSettings)))

@@ -61,8 +61,8 @@ struct DeviceDetailView: View {
                 get: { device.isFavorite },
                 set: { appState.setFavorite(device.id, $0) }
             )) {
-                Text("Favorite")
-                Text("Favorites appear first and can get their own menu bar icon.")
+                Text("Pinned")
+                Text("Pinned devices appear first and can get their own menu bar icon.")
             }
             Toggle(isOn: appState.showsInMenuBarBinding(for: device)) {
                 Text("Show in menu bar")

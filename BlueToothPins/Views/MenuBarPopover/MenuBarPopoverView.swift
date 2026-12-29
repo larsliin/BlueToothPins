@@ -19,7 +19,7 @@ private enum PanelMetrics {
 
 /// The panel shown from the primary menu bar icon, styled like the system Bluetooth menu:
 /// every paired device is listed, connected devices get an accent-filled circle, and clicking a
-/// row connects or disconnects it. Hovering a row reveals a star to make it a favorite.
+/// row connects or disconnects it. Hovering a row reveals a pin to make it a favorite.
 struct MenuBarPopoverView: View {
     @Environment(AppState.self) private var appState
     @AppStorage(AppPreferences.Key.showBatteryInPopover) private var showBattery = true
@@ -90,7 +90,7 @@ struct MenuBarPopoverView: View {
             if favorites.isEmpty {
                 deviceRows(others)
             } else {
-                sectionTitle("Favorites")
+                sectionTitle("Pinned")
                 deviceRows(favorites)
                 if !others.isEmpty {
                     sectionTitle("Devices")
@@ -152,7 +152,7 @@ private struct PanelDeviceRow: View {
         device.isConnected ? "Disconnects the device" : "Connects the device"
     }
     private var favoriteActionName: String {
-        device.isFavorite ? "Remove from Favorites" : "Add to Favorites"
+        device.isFavorite ? "Unpin" : "Pin"
     }
 
     private var rowContent: some View {
@@ -206,7 +206,7 @@ private struct PanelDeviceRow: View {
     }
 }
 
-/// Star toggle for adding or removing a favorite. Works for connected and disconnected devices.
+/// Pin toggle for adding or removing a favorite. Works for connected and disconnected devices.
 struct FavoriteButton: View {
     @Environment(AppState.self) private var appState
     let device: BluetoothDevice
@@ -215,15 +215,16 @@ struct FavoriteButton: View {
         Button {
             appState.toggleFavorite(device.id)
         } label: {
-            Image(systemName: device.isFavorite ? "star.fill" : "star")
+            // Pin glyph, as used for pinning in Messages, Notes and Safari.
+            Image(systemName: device.isFavorite ? "pin.fill" : "pin")
                 .font(.system(size: 11))
                 .foregroundStyle(device.isFavorite ? Color.secondary : Color.secondary.opacity(0.8))
                 .frame(width: 20, height: 20)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .help(device.isFavorite ? "Remove from Favorites" : "Add to Favorites")
-        .accessibilityLabel(device.isFavorite ? "Remove \(device.name) from favorites" : "Add \(device.name) to favorites")
+        .help(device.isFavorite ? "Unpin" : "Pin")
+        .accessibilityLabel(device.isFavorite ? "Unpin \(device.name)" : "Pin \(device.name)")
     }
 }
 

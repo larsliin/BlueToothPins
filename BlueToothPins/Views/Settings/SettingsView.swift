@@ -92,9 +92,9 @@ private struct MenuBarSettingsView: View {
             }
             .disabled(!shortcutsEnabled)
 
-            Section("Favorites") {
+            Section("Pinned") {
                 if appState.favorites.isEmpty {
-                    Text("Star devices in the BlueToothPins window to add menu bar shortcuts.")
+                    Text("Pin devices in the BlueToothPins window to add menu bar shortcuts.")
                         .foregroundStyle(.secondary)
                 } else {
                     ForEach(appState.favorites) { device in

@@ -20,7 +20,7 @@ struct DeviceActionsMenu: View {
 
         Divider()
 
-        Button(device.isFavorite ? "Remove from Favorites" : "Add to Favorites") {
+        Button(device.isFavorite ? "Unpin" : "Pin") {
             appState.toggleFavorite(device.id)
         }
         if device.isFavorite {
