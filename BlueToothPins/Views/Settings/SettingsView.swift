@@ -1,15 +1,56 @@
 import SwiftUI
 
-/// Native Settings window: a few toolbar tabs with standard monochrome symbols, like Finder
-/// and Safari, each holding a grouped form. About lives in the standard About panel instead.
-struct SettingsView: View {
-    var body: some View {
-        TabView {
-            Tab("General", systemImage: "gearshape") { GeneralSettingsView() }
-            Tab("Menu Bar", systemImage: "menubar.rectangle") { MenuBarSettingsView() }
-            Tab("Advanced", systemImage: "gearshape.2") { AdvancedSettingsView() }
+/// The settings panes shown in the sidebar.
+private enum SettingsPane: String, CaseIterable, Identifiable {
+    case general
+    case menuBar
+    case advanced
+
+    var id: Self { self }
+
+    var title: String {
+        switch self {
+        case .general: "General"
+        case .menuBar: "Menu Bar"
+        case .advanced: "Advanced"
         }
-        .frame(width: 500)
+    }
+
+    var systemImage: String {
+        switch self {
+        case .general: "gearshape"
+        case .menuBar: "menubar.rectangle"
+        case .advanced: "gearshape.2"
+        }
+    }
+}
+
+/// Native Settings window laid out like System Settings and Xcode: a sidebar of panes on the
+/// left and the selected pane's grouped form on the right. About lives in the standard About panel.
+struct SettingsView: View {
+    @State private var selection: SettingsPane = .general
+
+    var body: some View {
+        NavigationSplitView {
+            List(SettingsPane.allCases, selection: $selection) { pane in
+                // Plain outlined symbols; the sidebar tints them with the accent color,
+                // matching Xcode's Settings sidebar.
+                Label(pane.title, systemImage: pane.systemImage)
+                    .tag(pane)
+            }
+            .navigationSplitViewColumnWidth(200)
+            .toolbar(removing: .sidebarToggle)
+        } detail: {
+            Group {
+                switch selection {
+                case .general: GeneralSettingsView()
+                case .menuBar: MenuBarSettingsView()
+                case .advanced: AdvancedSettingsView()
+                }
+            }
+        }
+        .navigationTitle(selection.title)
+        .frame(width: 720, height: 500)
         .capturesSceneActions()
     }
 }
@@ -178,4 +219,9 @@ private struct AdvancedSettingsView: View {
         }
         .formStyle(.grouped)
     }
+}
+
+#Preview("Settings") {
+    SettingsView()
+        .environment(AppState.shared)
 }
