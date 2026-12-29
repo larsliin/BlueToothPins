@@ -10,29 +10,28 @@ enum IconRenderer {
 
     /// - Parameters:
     ///   - icon: Icon to draw.
-    ///   - style: Filled (used for device icons) or outline (the app's own menu bar icon).
     ///   - size: Point size of the square image.
     ///   - badge: Draws a small dot in the bottom-right corner, marking the active sound output.
-    ///   - symbolPointSize: Point size for the SF Symbol of filled icons. Defaults to a size
-    ///     proportional to `size`; the menu bar passes a larger value to match system extras.
-    static func image(for icon: DeviceIcon, style: IconStyle, size: CGFloat, badge: Bool = false,
+    ///   - symbolPointSize: Point size for the SF Symbol. Defaults to a size proportional to
+    ///     `size`; the menu bar passes a larger value to match system extras.
+    static func image(for icon: DeviceIcon, size: CGFloat, badge: Bool = false,
                       symbolPointSize: CGFloat? = nil) -> NSImage {
         let icon = icon.clamped
         let pointSize = symbolPointSize ?? (size * 0.62).rounded()
-        let key = "\(icon.category.rawValue)-\(icon.variant)-\(style.rawValue)-\(size)-\(pointSize)-\(badge)"
+        let key = "\(icon.category.rawValue)-\(icon.variant)-\(size)-\(pointSize)-\(badge)"
         if let cached = cache[key] { return cached }
 
-        // Filled icons use the same SF Symbols as the menu bar panel, so every part of the app
-        // shows identical, system-style icons. The outline style and missing symbols fall back
-        // to the app's vector glyphs.
+        // Icons use the same SF Symbols as the menu bar panel, so every part of the app shows
+        // identical, system-style icons. Variants without a symbol fall back to the app's
+        // vector glyphs.
         let glyph = IconLibrary.glyph(for: icon)
-        let symbol = style == .filled ? symbolImage(for: icon, pointSize: pointSize) : nil
+        let symbol = symbolImage(for: icon, pointSize: pointSize)
         let image = NSImage(size: NSSize(width: size, height: size), flipped: true) { @Sendable rect in
             guard let context = NSGraphicsContext.current?.cgContext else { return false }
             if let symbol {
                 drawSymbol(symbol.image, badge: badge, in: rect, context: context)
             } else {
-                draw(glyph, style: style, badge: badge, in: rect, context: context)
+                draw(glyph, badge: badge, in: rect, context: context)
             }
             return true
         }
@@ -128,8 +127,7 @@ enum IconRenderer {
     // MARK: Drawing (into flipped, y-down contexts)
 
     /// Draws a vector glyph.
-    nonisolated private static func draw(_ glyph: IconGlyph, style: IconStyle, badge: Bool,
-                                         in rect: CGRect, context: CGContext) {
+    nonisolated private static func draw(_ glyph: IconGlyph, badge: Bool, in rect: CGRect, context: CGContext) {
         inTransparencyLayer(context) {
             inGrid(rect, context) {
                 context.setLineWidth(IconGlyph.lineWidth)
@@ -138,14 +136,14 @@ enum IconRenderer {
                 context.setStrokeColor(CGColor.black)
 
                 for element in glyph.elements {
-                    switch (element.role, style) {
-                    case (.body, .outline), (.stroke, _), (.detail, .outline):
-                        stroke(element.path, in: context)
-                    case (.body, .filled), (.hole, .outline), (.solid, _):
+                    switch element.role {
+                    case .body, .solid:
                         fill(element.path, in: context)
-                    case (.detail, .filled):
+                    case .stroke:
+                        stroke(element.path, in: context)
+                    case .detail:
                         knockOut(context) { stroke(element.path, in: context) }
-                    case (.hole, .filled):
+                    case .hole:
                         knockOut(context) { fill(element.path, in: context) }
                     }
                 }

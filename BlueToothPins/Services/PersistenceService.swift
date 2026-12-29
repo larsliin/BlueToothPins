@@ -8,7 +8,7 @@ import OSLog
 /// range — configurations are keyed by address and never pruned automatically.
 final class PersistenceService {
     private let fileURL: URL
-    private let logger = Logger(subsystem: "BlueToothPins", category: "Persistence")
+    private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "BlueToothPins", category: "Persistence")
 
     init() {
         let base = (try? FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask,

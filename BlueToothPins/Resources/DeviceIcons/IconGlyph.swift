@@ -1,14 +1,14 @@
 import CoreGraphics
 
-/// One drawable part of a glyph. The role decides how the part renders in each `IconStyle`.
+/// One drawable part of a glyph. The role decides how the part renders:
 ///
-/// | Role   | Outline style          | Filled style                    |
-/// |--------|------------------------|---------------------------------|
-/// | body   | stroked                | filled                          |
-/// | stroke | stroked                | stroked                         |
-/// | detail | stroked                | stroked as a knock-out (clear)  |
-/// | hole   | filled                 | filled as a knock-out (clear)   |
-/// | solid  | filled                 | filled                          |
+/// | Role   | Rendering                       |
+/// |--------|---------------------------------|
+/// | body   | filled (paths unioned)          |
+/// | stroke | stroked                         |
+/// | detail | stroked as a knock-out (clear)  |
+/// | hole   | filled as a knock-out (clear)   |
+/// | solid  | filled                          |
 nonisolated struct IconElement: @unchecked Sendable {
     enum Role: Sendable { case body, stroke, detail, hole, solid }
     let role: Role

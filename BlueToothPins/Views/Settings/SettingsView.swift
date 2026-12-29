@@ -188,7 +188,6 @@ private struct MenuBarSettingsView: View {
 // MARK: - Advanced
 
 private struct AdvancedSettingsView: View {
-    @Environment(AppState.self) private var appState
     @AppStorage(AppPreferences.Key.autoCategorize) private var autoCategorize = true
     @AppStorage(AppPreferences.Key.useNameHints) private var useNameHints = true
     @AppStorage(AppPreferences.Key.showNeverConnected) private var showNeverConnected = false
@@ -213,8 +212,6 @@ private struct AdvancedSettingsView: View {
                     Text("Show devices never connected over Bluetooth")
                     Text("Includes devices paired through iCloud for features like Instant Hotspot and Handoff, which System Settings hides.")
                 }
-                // The device list is filtered in AppState, so rebuild it right away.
-                .onChange(of: showNeverConnected) { appState.refresh() }
             }
         }
         .formStyle(.grouped)

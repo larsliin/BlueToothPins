@@ -15,11 +15,13 @@ enum ConnectionError: LocalizedError {
         case .bluetoothOff:
             "Bluetooth is turned off. Turn it on in Control Center or Bluetooth Settings."
         case .timedOut:
-            "The device didn’t respond. Make sure it’s turned on, charged and within range."
+            Self.noResponse
         case .failed(let code):
             Self.explanation(for: code) + " (Error 0x\(String(UInt32(bitPattern: code), radix: 16)))"
         }
     }
+
+    private static let noResponse = "The device didn’t respond. Make sure it’s turned on, charged and within range."
 
     /// Plain-language explanation of a failed connection. The completion status of
     /// `openConnection` is usually a Bluetooth HCI error code (Core Spec, Vol 1, Part F).
@@ -27,7 +29,7 @@ enum ConnectionError: LocalizedError {
         switch code {
         case 0x04, 0x08, 0x10, 0x22:
             // Page timeout, connection timeout, accept timeout, LMP response timeout.
-            "The device didn’t respond. Make sure it’s turned on, charged and within range."
+            noResponse
         case 0x09, 0x0A, 0x0D, 0x0F, 0x14, 0x15:
             // Connection limits reached, or the device refused for lack of resources / is shutting down.
             "The device couldn’t accept the connection. It may be turned off, out of range, or connected to another device. Disconnect it from other devices and try again."

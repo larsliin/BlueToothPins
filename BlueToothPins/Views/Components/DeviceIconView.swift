@@ -7,7 +7,7 @@ struct DeviceIconView: View {
     var badge = false
 
     var body: some View {
-        Image(nsImage: IconRenderer.image(for: icon, style: .filled, size: size, badge: badge))
+        Image(nsImage: IconRenderer.image(for: icon, size: size, badge: badge))
             .renderingMode(.template)
             .accessibilityLabel(icon.category.displayName)
     }

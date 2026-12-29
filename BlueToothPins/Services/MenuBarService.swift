@@ -105,7 +105,7 @@ final class DeviceStatusItem: NSObject {
         // Same glyph in every state: full strength when connected, dimmed (the system's
         // disabled appearance) otherwise, like inactive system menu bar items.
         let badge = device.isActiveAudioOutput && AppPreferences.showAudioBadge
-        button.image = IconRenderer.image(for: device.icon, style: .filled, size: Self.iconSize, badge: badge,
+        button.image = IconRenderer.image(for: device.icon, size: Self.iconSize, badge: badge,
                                           symbolPointSize: Self.symbolPointSize)
         button.title = AppPreferences.showNamesInMenuBar ? " \(device.name)" : ""
         let isPulsing = device.connectionState.isBusy && AppPreferences.animateConnecting
@@ -163,7 +163,7 @@ final class DeviceStatusItem: NSObject {
 
         let header = NSMenuItem(title: device.name, action: nil, keyEquivalent: "")
         header.isEnabled = false
-        header.image = IconRenderer.image(for: device.icon, style: .filled, size: 16)
+        header.image = IconRenderer.image(for: device.icon, size: 16)
         menu.addItem(header)
         let status = NSMenuItem(title: device.statusSummary, action: nil, keyEquivalent: "")
         status.isEnabled = false

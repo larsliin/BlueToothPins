@@ -64,10 +64,3 @@ struct DeviceIcon: Codable, Hashable, Sendable {
         systemSymbolName ?? "\(category.rawValue)-\(clamped.variant)"
     }
 }
-
-/// Visual treatment of an icon. Device icons are `filled` (SF Symbols, or filled vector
-/// glyphs where no symbol fits); only the app's own menu bar icon uses the `outline` glyph.
-enum IconStyle: String, Sendable {
-    case outline
-    case filled
-}

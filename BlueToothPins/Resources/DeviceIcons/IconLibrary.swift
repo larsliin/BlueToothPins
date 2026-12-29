@@ -3,8 +3,8 @@ import Foundation
 /// Registry of all icon variants, keyed by category.
 ///
 /// Glyphs are authored as vectors in code (see `AudioIcons.swift`, `InputIcons.swift` and
-/// `PhoneIcons.swift`), which keeps them resolution independent, lets a single definition
-/// produce both the outline and filled states, and keeps them crisp as template images.
+/// `PhoneIcons.swift`), which keeps them resolution independent and crisp as template images.
+/// They are drawn only for variants without a matching SF Symbol.
 enum IconLibrary {
     static func variants(for category: DeviceCategory) -> [IconGlyph] {
         switch category {
