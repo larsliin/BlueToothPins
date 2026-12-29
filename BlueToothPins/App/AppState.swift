@@ -17,6 +17,8 @@ final class AppState {
     private(set) var isBluetoothPoweredOn = true
     /// Most recent user-facing error, shown as a dismissible banner.
     var lastError: String?
+    /// Device selected in the main window; set by AppKit to open a device's settings.
+    var selectedDeviceID: String?
 
     /// Favorites in user-defined order.
     var favorites: [BluetoothDevice] {
@@ -358,6 +360,12 @@ final class AppState {
     func showMainWindow() {
         NSApp.activate()
         openMainWindowAction?()
+    }
+
+    /// Opens the main window with the given device selected, showing its settings.
+    func showDeviceSettings(_ id: String) {
+        selectedDeviceID = id
+        showMainWindow()
     }
 
     func showSettings() {

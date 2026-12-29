@@ -3,7 +3,6 @@ import SwiftUI
 /// The device management window.
 struct MainWindowView: View {
     @Environment(AppState.self) private var appState
-    @State private var selection: String?
     @State private var searchText = ""
     @AppStorage(AppPreferences.Key.showUnavailable) private var showUnavailable = true
 
@@ -25,7 +24,9 @@ struct MainWindowView: View {
         .frame(minWidth: 720, minHeight: 460)
         .capturesSceneActions()
         .onAppear {
-            if selection == nil { selection = (appState.favorites.first ?? appState.devices.first)?.id }
+            if appState.selectedDeviceID == nil {
+                appState.selectedDeviceID = (appState.favorites.first ?? appState.devices.first)?.id
+            }
         }
     }
 
@@ -46,7 +47,8 @@ struct MainWindowView: View {
         } else if visible.isEmpty {
             ContentUnavailableView.search(text: searchText)
         } else {
-            DeviceListView(selection: $selection, favorites: favorites, others: others,
+            @Bindable var appState = appState
+            DeviceListView(selection: $appState.selectedDeviceID, favorites: favorites, others: others,
                            canReorder: searchText.isEmpty)
         }
     }
@@ -63,7 +65,7 @@ struct MainWindowView: View {
 
     @ViewBuilder
     private var detail: some View {
-        if let id = selection, let device = appState.device(withID: id) {
+        if let id = appState.selectedDeviceID, let device = appState.device(withID: id) {
             DeviceDetailView(device: device)
         } else {
             ContentUnavailableView("Select a Device", systemImage: "hand.point.left",

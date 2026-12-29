@@ -114,7 +114,8 @@ final class DeviceStatusItem: NSObject {
         button.appearsDisabled = !device.isConnected && !isPulsing
         button.toolTip = "\(device.name)\n\(device.statusSummary)"
         button.setAccessibilityLabel("\(device.name), \(device.statusSummary)")
-        button.setAccessibilityHelp(device.isConnected ? "Click to disconnect" : "Click to connect")
+        button.setAccessibilityHelp((device.isConnected ? "Click to disconnect" : "Click to connect")
+            + ", right-click for device settings")
 
         if isPulsing {
             startPulsing()
@@ -129,8 +130,12 @@ final class DeviceStatusItem: NSObject {
 
     @objc private func handleClick(_ sender: NSStatusBarButton) {
         let event = NSApp.currentEvent
-        let wantsMenu = event?.type == .rightMouseUp
-            || event?.modifierFlags.contains(.control) == true
+        // Right-click opens the clicked device's settings in the main window.
+        if event?.type == .rightMouseUp {
+            appState.showDeviceSettings(deviceID)
+            return
+        }
+        let wantsMenu = event?.modifierFlags.contains(.control) == true
             || event?.modifierFlags.contains(.option) == true
             || AppPreferences.clickAction == .showMenu
 
