@@ -19,13 +19,12 @@ final class PrimaryStatusItem: NSObject {
 
     init(appState: AppState) {
         self.appState = appState
-        statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+        // Variable length: the rune-and-pin icon is wider than it is tall.
+        statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         super.init()
 
         if let button = statusItem.button {
-            // The app's own status item stays outlined: menu bar extras use line glyphs, and the
-            // knocked-out rune in the filled version loses clarity at menu bar size.
-            button.image = IconRenderer.image(for: DeviceIcon(category: .generic, variant: 1), style: .outline, size: 18)
+            button.image = IconRenderer.appStatusIcon
             button.target = self
             button.action = #selector(toggle(_:))
             button.sendAction(on: [.leftMouseDown, .rightMouseDown])

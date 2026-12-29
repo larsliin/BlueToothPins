@@ -42,6 +42,72 @@ enum IconRenderer {
         return image
     }
 
+    /// The app's own menu bar icon: a Bluetooth rune with a tilted pushpin beside it, echoing
+    /// the app icon. Simplified for menu bar size: the pin sits clear of the rune (instead of
+    /// overlapping it like the app icon) so both shapes stay crisp at 18 pt. Template image.
+    static let appStatusIcon: NSImage = {
+        let image = NSImage(size: NSSize(width: 22, height: 18), flipped: false) { @Sendable _ in
+            guard let context = NSGraphicsContext.current?.cgContext else { return false }
+            drawAppStatusIcon(context)
+            return true
+        }
+        image.isTemplate = true
+        image.accessibilityDescription = "BlueToothPins"
+        return image
+    }()
+
+    /// Draws the app status icon in a 22 × 18 pt, y-up context.
+    nonisolated private static func drawAppStatusIcon(_ context: CGContext) {
+        inTransparencyLayer(context) {
+            context.setFillColor(CGColor.black)
+            context.setStrokeColor(CGColor.black)
+
+            // Bluetooth rune as one stroked polyline, spine centered vertically.
+            let cx: CGFloat = 6.6, cy: CGFloat = 9, h: CGFloat = 6.5, w: CGFloat = 3.1
+            let rune = CGMutablePath()
+            rune.move(to: CGPoint(x: cx - w, y: cy - h / 2))     // lower-left tail
+            rune.addLine(to: CGPoint(x: cx + w, y: cy + h / 2))  // upper-right arrow
+            rune.addLine(to: CGPoint(x: cx, y: cy + h))          // top point
+            rune.addLine(to: CGPoint(x: cx, y: cy - h))          // spine down
+            rune.addLine(to: CGPoint(x: cx + w, y: cy - h / 2))  // lower-right arrow
+            rune.addLine(to: CGPoint(x: cx - w, y: cy + h / 2))  // upper-left tail
+            context.addPath(rune)
+            context.setLineWidth(1.1)  // matches the system Bluetooth menu bar icon
+            context.setLineJoin(.round)
+            context.setLineCap(.round)
+            context.strokePath()
+
+            // Pushpin authored upright with the needle tip at the origin, then tilted so the
+            // head leans to the upper right. Parts: needle, collar, waisted body, head.
+            let needle = CGMutablePath()
+            needle.move(to: .zero)
+            needle.addLine(to: CGPoint(x: 0.45, y: 1.2))
+            needle.addLine(to: CGPoint(x: 0.45, y: 3.4))
+            needle.addLine(to: CGPoint(x: -0.45, y: 3.4))
+            needle.addLine(to: CGPoint(x: -0.45, y: 1.2))
+            needle.closeSubpath()
+            let collar = CGPath(roundedRect: CGRect(x: -2.8, y: 3.1, width: 5.6, height: 1.2),
+                                cornerWidth: 0.6, cornerHeight: 0.6, transform: nil)
+            let waist = CGMutablePath()
+            waist.move(to: CGPoint(x: -1.4, y: 4.2))
+            waist.addCurve(to: CGPoint(x: -1, y: 7), control1: CGPoint(x: -0.8, y: 5.2), control2: CGPoint(x: -0.8, y: 6.2))
+            waist.addLine(to: CGPoint(x: 1, y: 7))
+            waist.addCurve(to: CGPoint(x: 1.4, y: 4.2), control1: CGPoint(x: 0.8, y: 6.2), control2: CGPoint(x: 0.8, y: 5.2))
+            waist.closeSubpath()
+            let head = CGPath(roundedRect: CGRect(x: -2.2, y: 6.7, width: 4.4, height: 1.4),
+                              cornerWidth: 0.7, cornerHeight: 0.7, transform: nil)
+
+            var transform = CGAffineTransform(translationX: 11.6, y: 2)
+                .rotated(by: -38 * .pi / 180)
+                .scaledBy(x: 1.15, y: 1.15)
+            // Kept as separate paths: merged, their opposite windings would punch holes.
+            for part in [needle, collar, waist, head] {
+                guard let path = part.copy(using: &transform) else { continue }
+                fill(path, in: context)
+            }
+        }
+    }
+
     /// Wraps a symbol image so it can be captured by the image's drawing handler.
     private struct SymbolBox: @unchecked Sendable {
         let image: NSImage
