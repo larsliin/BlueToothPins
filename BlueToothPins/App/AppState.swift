@@ -356,6 +356,18 @@ final class AppState {
     func showMainWindow() {
         NSApp.activate()
         openMainWindowAction?()
+        // macOS may decline activation requested from a status item click (e.g. a right-click
+        // on a device shortcut), leaving the window open behind other apps. Once SwiftUI has
+        // created the window, bring it forward explicitly and ask for activation again.
+        Task {
+            await Task.yield()
+            let window = NSApp.windows.first {
+                $0.identifier?.rawValue.hasPrefix(BlueToothPinsApp.mainWindowID) == true
+            }
+            window?.makeKeyAndOrderFront(nil)
+            window?.orderFrontRegardless()
+            NSApp.activate()
+        }
     }
 
     /// Opens the main window with the given device selected, showing its settings.

@@ -84,7 +84,7 @@ final class DeviceStatusItem: NSObject {
         if let button = statusItem.button {
             button.target = self
             button.action = #selector(handleClick(_:))
-            button.sendAction(on: [.leftMouseUp, .rightMouseUp])
+            button.sendAction(on: [.leftMouseUp, .rightMouseDown])
             button.imagePosition = .imageLeading
         }
     }
@@ -130,9 +130,13 @@ final class DeviceStatusItem: NSObject {
 
     @objc private func handleClick(_ sender: NSStatusBarButton) {
         let event = NSApp.currentEvent
-        // Right-click opens the clicked device's settings in the main window.
-        if event?.type == .rightMouseUp {
-            appState.showDeviceSettings(deviceID)
+        // Right-click opens the clicked device's settings in the main window. Status bar buttons
+        // deliver the right-click on mouse-down; any other right-button event (such as the
+        // trailing mouse-up) is ignored so it can never fall through to connect/disconnect.
+        if let event, event.type == .rightMouseDown || event.type == .rightMouseUp {
+            if event.type == .rightMouseDown {
+                appState.showDeviceSettings(deviceID)
+            }
             return
         }
         let wantsMenu = event?.modifierFlags.contains(.control) == true
