@@ -6,7 +6,7 @@ struct IconPickerView: View {
     let preferredCategory: DeviceCategory
     let onSelect: (DeviceIcon) -> Void
 
-    private let columns = [GridItem(.adaptive(minimum: 56, maximum: 64), spacing: 10)]
+    private let columns = [GridItem(.adaptive(minimum: 52, maximum: 60), spacing: 10)]
 
     private var orderedCategories: [DeviceCategory] {
         [preferredCategory] + DeviceCategory.allCases.filter { $0 != preferredCategory }
@@ -56,9 +56,10 @@ private struct IconCell: View {
 
     var body: some View {
         Button(action: action) {
-            DeviceIconView(icon: icon, size: 28)
+            // The image insets its own symbol, so it nearly fills the cell.
+            DeviceIconView(icon: icon, size: 44)
                 .foregroundStyle(isSelected ? Color.accentColor : Color.primary)
-                .frame(width: 56, height: 56)
+                .frame(width: 52, height: 52)
                 .background(
                     RoundedRectangle(cornerRadius: 12, style: .continuous)
                         .fill(isSelected ? Color.accentColor.opacity(0.14)

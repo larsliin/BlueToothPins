@@ -24,6 +24,25 @@ struct BlueToothPinsApp: App {
         }
         .defaultSize(width: 880, height: 580)
         .defaultLaunchBehavior(presentsMainWindowAtLaunch ? .presented : .suppressed)
+        .commands {
+            // The standard About panel, with the app's description and credits added.
+            CommandGroup(replacing: .appInfo) {
+                Button("About BlueToothPins") {
+                    let centered = NSMutableParagraphStyle()
+                    centered.alignment = .center
+                    NSApplication.shared.orderFrontStandardAboutPanel(options: [
+                        .credits: NSAttributedString(
+                            string: "One-click Bluetooth connections from your menu bar.\nOriginal device icons designed for this app.",
+                            attributes: [
+                                .font: NSFont.systemFont(ofSize: NSFont.smallSystemFontSize),
+                                .foregroundColor: NSColor.secondaryLabelColor,
+                                .paragraphStyle: centered
+                            ]
+                        )
+                    ])
+                }
+            }
+        }
 
         // The primary menu bar icon and its popover are managed in AppKit by `MenuBarService`.
 

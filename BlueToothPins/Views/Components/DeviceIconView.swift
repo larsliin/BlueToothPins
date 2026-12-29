@@ -43,7 +43,9 @@ struct DeviceTile: View {
 
     var body: some View {
         let connected = device.isConnected
-        DeviceIconView(icon: device.icon, size: size * 0.62, badge: device.isActiveAudioOutput)
+        // The rendered image already insets its symbol (to ~62% of the image), so the image
+        // spans nearly the whole tile; shrinking it further leaves the glyph lost in the tile.
+        DeviceIconView(icon: device.icon, size: (size * 0.9).rounded(), badge: device.isActiveAudioOutput)
             .foregroundStyle(connected ? Color.accentColor : Color.primary)
             .frame(width: size, height: size)
             .background(
