@@ -15,8 +15,6 @@ final class AppState {
 
     private(set) var devices: [BluetoothDevice] = []
     private(set) var isBluetoothPoweredOn = true
-    /// Most recent user-facing error, shown as a dismissible banner.
-    var lastError: String?
     /// Device selected in the main window; set by AppKit to open a device's settings.
     var selectedDeviceID: String?
 
@@ -226,7 +224,6 @@ final class AppState {
 
     private func perform(_ id: String, action: FailedAction, transient: ConnectionState,
                          _ operation: @escaping () async throws -> Void) {
-        lastError = nil
         pendingStates[id] = transient
         refresh()
         Task {
@@ -272,7 +269,6 @@ final class AppState {
     /// closes the menu bar panel first so the alert isn't hidden behind it. While one alert is
     /// on screen, further errors are dropped instead of stacking up more alerts.
     private func presentError(title: String, message: String) {
-        lastError = message
         guard !isPresentingAlert else { return }
         isPresentingAlert = true
         defer { isPresentingAlert = false }

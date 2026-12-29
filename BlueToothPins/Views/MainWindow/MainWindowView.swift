@@ -15,12 +15,6 @@ struct MainWindowView: View {
         }
         .searchable(text: $searchText, placement: .sidebar, prompt: "Search")
         .toolbar { toolbar }
-        .overlay(alignment: .bottom) {
-            if let error = appState.lastError {
-                ErrorBanner(message: error) { appState.lastError = nil }
-            }
-        }
-        .animation(.default, value: appState.lastError)
         .frame(minWidth: 720, minHeight: 460)
         .capturesSceneActions()
         .onAppear {

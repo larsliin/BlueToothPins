@@ -53,15 +53,6 @@ struct DeviceTile: View {
                     .fill(connected ? Color.accentColor.opacity(0.14) : Color.primary.opacity(0.06))
             )
             .opacity(device.connectionState == .unavailable ? 0.45 : 1)
-            .overlay {
-                if device.connectionState.isBusy {
-                    RoundedRectangle(cornerRadius: size * 0.26, style: .continuous)
-                        .strokeBorder(Color.accentColor.opacity(0.6), lineWidth: 1.5)
-                        .phaseAnimator([0.3, 1.0]) { view, phase in
-                            view.opacity(phase)
-                        } animation: { _ in .easeInOut(duration: 0.6) }
-                }
-            }
             .accessibilityHidden(true)
     }
 }
@@ -117,30 +108,6 @@ struct BatteryLabel: View {
         case ..<88: "battery.75percent"
         default: "battery.100percent"
         }
-    }
-}
-
-/// A dismissible error banner.
-struct ErrorBanner: View {
-    let message: String
-    let onDismiss: () -> Void
-
-    var body: some View {
-        HStack(spacing: 10) {
-            Image(systemName: "exclamationmark.triangle.fill")
-                .foregroundStyle(.orange)
-            Text(message)
-                .font(.callout)
-                .lineLimit(3)
-            Spacer(minLength: 0)
-            Button("Dismiss", systemImage: "xmark", action: onDismiss)
-                .labelStyle(.iconOnly)
-                .buttonStyle(.borderless)
-        }
-        .padding(12)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-        .padding()
-        .transition(.move(edge: .bottom).combined(with: .opacity))
     }
 }
 
