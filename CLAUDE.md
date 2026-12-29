@@ -22,7 +22,7 @@ BlueToothPins is a macOS menu bar app (`LSUIElement = YES`) for one-click connec
 - **App Store / sandbox**: the app is sandboxed (`ENABLE_APP_SANDBOX = YES`, no outgoing network). Use public APIs only — no `system_profiler`, shelling out, or private selectors/SPI. Bluetooth Classic control must go through public IOBluetooth (CoreBluetooth can't manage paired A2DP/HFP devices).
 - **Concurrency**: `SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor` with approachable concurrency, Swift 5 mode. Everything is main-actor by default; callbacks from AppKit/IOBluetooth that arrive off the type system's view use `MainActor.assumeIsolated`.
 - Deployment target is macOS 27.3 — current SwiftUI/AppKit APIs (including Liquid Glass) are available without availability checks.
-- **Git workflow**: commit and push directly on `main`; no feature branches or PRs.
+- **Git workflow**: never commit or push unless the user explicitly asks for it *and* grants permission to push. Finishing a task is not a request to commit. When asked, commit and push directly on `main`; no feature branches or PRs.
 
 ## Architecture
 
