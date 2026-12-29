@@ -26,6 +26,7 @@ struct DeviceActionsMenu: View {
         if device.isFavorite {
             Toggle("Show in Menu Bar", isOn: appState.showsInMenuBarBinding(for: device))
         }
+        Toggle("Show in Menu Bar Panel", isOn: appState.showsInPopoverBinding(for: device))
 
         if !device.isPaired {
             Divider()
@@ -38,5 +39,10 @@ extension AppState {
     /// Binds a toggle to a device's "Show in menu bar" setting.
     func showsInMenuBarBinding(for device: BluetoothDevice) -> Binding<Bool> {
         Binding(get: { device.showsInMenuBar }, set: { self.setShowsInMenuBar(device.id, $0) })
+    }
+
+    /// Binds a toggle to a device's "Show in menu bar panel" setting.
+    func showsInPopoverBinding(for device: BluetoothDevice) -> Binding<Bool> {
+        Binding(get: { device.showsInPopover }, set: { self.setShowsInPopover(device.id, $0) })
     }
 }

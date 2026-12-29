@@ -26,7 +26,7 @@ struct MenuBarPopoverView: View {
 
     private var otherDevices: [BluetoothDevice] {
         appState.devices
-            .filter { !$0.isFavorite && $0.isPaired }
+            .filter { !$0.isFavorite && $0.isPaired && $0.showsInPopover }
             .sorted { BluetoothDevice.connectedThenByName($0, $1) }
     }
 
@@ -38,7 +38,7 @@ struct MenuBarPopoverView: View {
             Group {
                 if !appState.isBluetoothPoweredOn {
                     infoText("Bluetooth is off.")
-                } else if appState.devices.isEmpty {
+                } else if !appState.devices.contains(where: \.showsInPopover) {
                     infoText("No devices.")
                 } else {
                     deviceList
@@ -84,7 +84,7 @@ struct MenuBarPopoverView: View {
 
     @ViewBuilder
     private var deviceList: some View {
-        let favorites = appState.favorites
+        let favorites = appState.favorites.filter(\.showsInPopover)
         let others = otherDevices
         let rows = VStack(alignment: .leading, spacing: 0) {
             if favorites.isEmpty {

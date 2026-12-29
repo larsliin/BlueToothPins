@@ -12,7 +12,7 @@ final class PrimaryStatusItem: NSObject {
     private var resignObserver: NSObjectProtocol?
 
     /// Gap between the menu bar and the panel, matching system modules.
-    private static let menuBarGap: CGFloat = 6
+    private static let menuBarGap: CGFloat = 1
     private static let cornerRadius: CGFloat = 16
 
     private var isShown: Bool { panel?.isVisible == true }

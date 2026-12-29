@@ -35,6 +35,8 @@ struct BluetoothDevice: Identifiable, Hashable, Sendable {
     var isFavorite: Bool
     var favoriteOrder: Int
     var showsInMenuBar: Bool
+    /// Whether the device is listed in the menu bar panel.
+    var showsInPopover: Bool
     var batteryLevel: Int?
     var manufacturer: String?
     /// Raw class-of-device description, for the info panel.

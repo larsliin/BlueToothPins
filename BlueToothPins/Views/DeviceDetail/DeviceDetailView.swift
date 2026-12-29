@@ -66,6 +66,10 @@ struct DeviceDetailView: View {
                 Text("Click the icon to connect or disconnect. Right-click for more options.")
             }
             .disabled(!device.isFavorite)
+            Toggle(isOn: appState.showsInPopoverBinding(for: device)) {
+                Text("Show in menu bar panel")
+                Text("Lists the device in the panel shown from the Bluetooth menu bar icon.")
+            }
         }
     }
 

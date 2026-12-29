@@ -162,6 +162,7 @@ final class AppState {
             icon: config.resolvedIcon(for: detected),
             connectionState: state, isPaired: isPaired, isFavorite: config.isFavorite,
             favoriteOrder: config.favoriteOrder, showsInMenuBar: config.showInMenuBar,
+            showsInPopover: config.showInPopover ?? true,
             batteryLevel: battery, manufacturer: manufacturer, classDescription: classDescription,
             profiles: profiles, isAudioDevice: isAudioDevice, isActiveAudioOutput: isActiveOutput
         )
@@ -325,6 +326,10 @@ final class AppState {
 
     func setShowsInMenuBar(_ id: String, _ shows: Bool) {
         updateConfiguration(id) { $0.showInMenuBar = shows }
+    }
+
+    func setShowsInPopover(_ id: String, _ shows: Bool) {
+        updateConfiguration(id) { $0.showInPopover = shows }
     }
 
     func setIcon(_ id: String, _ icon: DeviceIcon) {

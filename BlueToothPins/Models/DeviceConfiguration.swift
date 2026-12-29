@@ -19,6 +19,9 @@ struct DeviceConfiguration: Codable, Hashable, Sendable {
     /// Set once the app has seen the device connected over Bluetooth. Optional so
     /// configurations saved before this field existed still decode.
     var hasConnectedOverBluetooth: Bool?
+    /// Whether the device is listed in the menu bar panel. Optional so older
+    /// configurations still decode; `nil` means shown.
+    var showInPopover: Bool?
 
     init(id: String, lastKnownName: String) {
         self.id = id
