@@ -3,7 +3,7 @@
 # with a custom background, positioned icons and a volume icon.
 #
 # Usage: scripts/installer/make-installer.sh [options]
-#   --output DIR            Where to write the DMG (default: ~/Desktop)
+#   --output DIR            Where to write the DMG (default: releases/ in the repo, tracked by git)
 #   --sign "IDENTITY"       Codesigning identity, e.g. "Developer ID Application: Name (TEAMID)".
 #                           Default: ad-hoc ("-"), which triggers Gatekeeper on other Macs.
 #   --notary-profile NAME   notarytool keychain profile; notarizes and staples the DMG.
@@ -16,7 +16,7 @@ SCHEME="BlueToothPins"
 SCRIPT_DIR=${0:A:h}
 REPO_ROOT=${SCRIPT_DIR:h:h}
 
-OUTPUT_DIR="$HOME/Desktop"
+OUTPUT_DIR="$REPO_ROOT/releases"
 IDENTITY="-"
 NOTARY_PROFILE=""
 SKIP_LAYOUT=0

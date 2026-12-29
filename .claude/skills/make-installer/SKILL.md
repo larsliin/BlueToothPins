@@ -21,17 +21,17 @@ Everything is scripted in `scripts/installer/`. Run the script; don't rebuild th
    - Otherwise build ad-hoc, which is the default, and tell the user that other Macs will show a Gatekeeper warning.
 2. **Build.** Run from the repo root with a timeout of at least 10 minutes:
    ```sh
-   scripts/installer/make-installer.sh                       # ad-hoc, output to ~/Desktop
+   scripts/installer/make-installer.sh                       # ad-hoc, output to releases/
    scripts/installer/make-installer.sh --sign "Developer ID Application: …" --notary-profile PROFILE
    ```
-   Other options: `--output DIR`, and `--skip-layout` when Finder can't be scripted. The DMG is named `BlueToothPins-<MARKETING_VERSION>.dmg` and replaces any file with the same name.
+   Other options: `--output DIR`, and `--skip-layout` when Finder can't be scripted. The DMG is written to `releases/` at the repo root (tracked by git, so it can be committed and pushed), named `BlueToothPins-<MARKETING_VERSION>.dmg`, and replaces any file with the same name.
 3. **Verify.** Mount the result read-only (`hdiutil attach <dmg> -nobrowse -noverify`) and check:
    - `.DS_Store`, `.background/` and `.VolumeIcon.icns` exist;
    - `BlueToothPins.app/Contents/Resources/AppIcon.icns` exists;
    - `codesign --verify --strict` passes on the app.
 
    Then detach. You can't see the Finder window yourself; Xcode is usually in front. Ask the user to open the DMG to check how it looks.
-4. **Report.** Give the path and size, the signing and notarization status, and any warnings the script printed.
+4. **Report.** Give the path and size, the signing and notarization status, and any warnings the script printed. Offer to commit and push the new DMG in `releases/` (on `main`, per the git workflow); don't commit it unasked.
 
 ## Changing the look
 

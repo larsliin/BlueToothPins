@@ -14,7 +14,7 @@ BlueToothPins is a macOS menu bar app (`LSUIElement = YES`) for one-click connec
   xcodebuild -project BlueToothPins.xcodeproj -scheme BlueToothPins -configuration Debug build
   ```
 - A project subagent, `xcode` (`.claude/agents/xcode.md`), handles builds, diagnostics, previews and Apple-doc lookups. Hand it build and fix-up work.
-- Installer (DMG) and app icon: use the `make-installer` skill (`.claude/skills/make-installer/SKILL.md`), which drives `scripts/installer/make-installer.sh`.
+- Installer (DMG) and app icon: use the `make-installer` skill (`.claude/skills/make-installer/SKILL.md`), which drives `scripts/installer/make-installer.sh`. DMGs are written to `releases/` (tracked in git, so they can be pushed).
 - There are no tests or linters configured. If tests are added, use Swift Testing (`@Test`, `#expect`).
 
 ## Hard Constraints
