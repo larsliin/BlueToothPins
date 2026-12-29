@@ -248,10 +248,13 @@ struct CircularDeviceIcon: View {
 // MARK: - Menu items
 
 /// A plain text menu row with a hover highlight, like "Bluetooth Settings…" in the system menu.
+/// Clicking blinks the highlight once before running the action, the way `NSMenu` confirms a choice.
 private struct PanelMenuItem: View {
     let title: String
     let action: () -> Void
     @State private var isHovering = false
+    /// Forces the highlight on or off during the click blink; `nil` follows the hover state.
+    @State private var blinkHighlight: Bool?
 
     init(_ title: String, action: @escaping () -> Void) {
         self.title = title
@@ -264,13 +267,26 @@ private struct PanelMenuItem: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, PanelMetrics.contentInset - PanelMetrics.highlightInset)
             .frame(height: PanelMetrics.menuRowHeight)
-            .background(HoverHighlight(isHovering: isHovering))
+            .background(HoverHighlight(isHovering: blinkHighlight ?? isHovering))
             .contentShape(Rectangle())
+    }
+
+    /// Blinks the highlight off and back on, then runs the action after the short pause.
+    private func performWithBlink() {
+        guard blinkHighlight == nil else { return }
+        Task {
+            blinkHighlight = false
+            try? await Task.sleep(for: .milliseconds(70))
+            blinkHighlight = true
+            try? await Task.sleep(for: .milliseconds(90))
+            action()
+            blinkHighlight = nil
+        }
     }
 
     var body: some View {
         label
-            .onTapGesture(perform: action)
+            .onTapGesture(perform: performWithBlink)
             .padding(.horizontal, PanelMetrics.highlightInset)
             .onHover { isHovering = $0 }
             .accessibilityElement(children: .combine)
